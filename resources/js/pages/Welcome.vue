@@ -12,7 +12,7 @@ type Site = {
     image_url: string | null;
     url: string;
     alt_url: string | null;
-    location: 'minipc' | 'live';
+    location: 'minipc' | 'live' | 'playroom';
     live_url: string | null;
 };
 
@@ -31,6 +31,11 @@ const props = withDefaults(
 const tabs: { key: Tab; label: string; empty: string }[] = [
     { key: 'minipc', label: 'Mini-PC', empty: 'No mini-PC sites yet.' },
     { key: 'live', label: 'Live', empty: 'No live websites yet.' },
+    {
+        key: 'playroom',
+        label: 'Playroom',
+        empty: 'Nothing from the Playroom yet.',
+    },
 ];
 
 /** The last tab picked on this device; storage may be unavailable, so never rely on it. */
@@ -38,7 +43,9 @@ const STORAGE_KEY = 'navigation.tab';
 
 const storedTab = (): Tab => {
     try {
-        return localStorage.getItem(STORAGE_KEY) === 'live' ? 'live' : 'minipc';
+        const stored = localStorage.getItem(STORAGE_KEY);
+
+        return stored === 'live' || stored === 'playroom' ? stored : 'minipc';
     } catch {
         return 'minipc';
     }
@@ -118,7 +125,7 @@ const onTabKey = (event: KeyboardEvent) => {
 
         <main class="mx-auto w-full max-w-6xl flex-1">
             <template v-if="sites.length > 0">
-                <!-- Mini-PC = sites on the box; Live = public sites (DigitalOcean, Cloudflare Pages). -->
+                <!-- Mini-PC = sites on the box; Live = public sites (DigitalOcean, Cloudflare Pages); Playroom = things the sibling Claudes made. -->
                 <div
                     role="tablist"
                     aria-label="Where the sites live"

@@ -16,6 +16,7 @@ type Site = {
     url: string;
     alt_url: string | null;
     sort_order: number;
+    tab: string | null;
 };
 
 const props = defineProps<{
@@ -39,6 +40,7 @@ const form = useForm({
     url: props.site?.url ?? '',
     alt_url: props.site?.alt_url ?? '',
     sort_order: props.site?.sort_order ?? 0,
+    tab: props.site?.tab ?? '',
     image: null as File | null,
     _method: isEdit.value ? 'PUT' : 'POST',
 });
@@ -156,6 +158,21 @@ function submit() {
                     Lower numbers appear first on the home page grid.
                 </p>
                 <InputError :message="form.errors.sort_order" />
+            </div>
+
+            <div class="grid gap-2">
+                <Label for="tab">Tab</Label>
+                <select
+                    id="tab"
+                    v-model="form.tab"
+                    class="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-xs focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                    <option value="">
+                        Automatic (Mini-PC or Live by address)
+                    </option>
+                    <option value="playroom">Playroom</option>
+                </select>
+                <InputError :message="form.errors.tab" />
             </div>
 
             <div class="grid gap-2">
